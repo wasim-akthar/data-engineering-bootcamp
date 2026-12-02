@@ -59,7 +59,11 @@ data-engineering-bootcamp/
 │   │   ├── Class Notes - 17-11-26 - Functions.py   # Functions, *args/**kwargs, LEGB Scope, Closures, Decorators, Generators
 │   │   ├── Class Notes - 20-11-26 - OOP Part 1 - Classes and Objects.py # Classes, self, Class/Instance Attrs, Dunders, Properties
 │   │   ├── Class Notes - 20-11-26 - OOP Part 2 - Four Pillars.py # Encapsulation, Inheritance, MRO, Polymorphism, ABC Abstraction
-│   │   └── Class Notes - 20-11-26 - OOP Part 3 - Advanced and Patterns.py # Composition, Operators, Context Managers, Slots, Design Patterns
+│   │   ├── Class Notes - 20-11-26 - OOP Part 3 - Advanced and Patterns.py # Composition, Operators, Context Managers, Slots, Design Patterns
+│   │   ├── Class Notes - 30-11-26 - Regular Expressions (Regex).py # re module, Raw Strings, Groups, Lookarounds, PII Masking, Log Parsing
+│   │   ├── Class Notes - 01-12-26 - Lambda Functions.py # Anonymous Functions, *args/**kwargs, Ternary Logic, map/filter/reduce, Closures & Late Binding
+│   │   ├── Class Notes - 02-12-26 - Scope of Variables.py # LEGB rule, namespaces, global/nonlocal, closures & shadowing
+│   │   └── Class Notes - 02-12-26 - File Handling.py # open modes, context managers, pathlib, CSV, JSON, binary files & safe ETL writes
 │   ├── Rough Work/                  # Interactive hands-on practice & scratch drills
 │   │   ├── Rough Work - Operators.py               # Hands-on practice with operators
 │   │   ├── Rough Work - Conditional Statements.py  # Practice drills for if/elif/else & ternary
@@ -69,7 +73,10 @@ data-engineering-bootcamp/
 │   │   ├── Rough Work - Sets.py                    # Set operations & deduplication drills
 │   │   ├── Rough Work - Dictionaries.py            # Dictionary key-value manipulations & grouping
 │   │   ├── Rough Work - Functions.py               # Function definitions, scopes, *args/**kwargs drills
-│   │   └── Rough Work - OOPS.py                    # Hands-on OOP drills: Single, Multiple, Multi-Level & Hierarchical Inheritance
+│   │   ├── Rough Work - OOPS.py                    # Hands-on OOP drills: Single, Multiple, Multi-Level & Hierarchical Inheritance
+│   │   ├── Rough Work - Regex.py                   # Regex drills: Emails, Phones, Delimiters, Masking & URL Parsing
+│   │   ├── Rough Work - Lambda Functions.py        # Lambda drills: Ternaries, Multi-key Sorting, map/filter/reduce & Log Pipelines
+│   │   └── Rough Work - Scope of Variables.py     # LEGB drills, global/nonlocal updates, closures & comprehension scope
 │   ├── Practice Tests/              # Speed drills & self-assessment challenges
 │   │   └── FAQs/                    # Classic interview coding challenges
 │   │       └── Greatest Of 3.py     # Chained ternary & logical comparison for 3 numbers
@@ -93,7 +100,9 @@ data-engineering-bootcamp/
     │   ├── SQL Assignment 12-10-26 - Wasim Akthar.sql  # Mini-Project 1: Student Marks System (100 Qs)
     │   ├── SQL Assignment 15-10-26 - Wasim Akthar.sql  # Customers & Orders (Joins & Subqueries)
     │   ├── SQL Assignment 20-10-26 - Wasim Akthar.sql  # Student Details: Subqueries & Window Functions
-    │   └── SQL Assignment 26-10-26 - Wasim Akthar.sql  # GPay Payment App (30 Qs: DDL, Joins, Windows, CTEs)
+    │   ├── SQL Assignment 26-10-26 - Wasim Akthar.sql  # GPay Payment App (30 Qs: DDL, Joins, Windows, CTEs)
+    │   ├── SQL Assignment 29-11-26 - Wasim Akthar.sql  # Additional SQL assignment
+    │   └── SQL Assignment 29-11-26 - Wasim Akthar.docx # Assignment output documentation
     │
     ├── Class Tests/                 # Timed assessments & evaluations under exam conditions
     │   ├── Class Test 15-10-26.sql  # Assessment on Joins, Aggregations & Subqueries
@@ -145,6 +154,10 @@ flowchart TD
     P6 --> P7["In-Depth Collections & Hash Tables<br/>(Strings, Lists, Tuples, Sets & Dictionaries, Big-O Complexity)"]
     P7 --> P8["Functions, Closures & Generators<br/>(*args/**kwargs, LEGB Scope, Lambdas, Decorators, Yield Streams)"]
     P8 --> P9["Object-Oriented Programming (OOP)<br/>(Classes, 4 Pillars, MRO, Dunders, Descriptors, Slots & Design Patterns)"]
+    P9 --> P10["Regular Expressions & Text Cleansing<br/>(re module, Lookarounds, Groups, PII Masking, Log Parsing)"]
+    P10 --> P11["Lambda Functions & Functional Pipelines<br/>(Anonymous Functions, Ternaries, Multi-Key Sorting, map/filter/reduce, Late Binding)"]
+    P11 --> P12["Variable Scope & Namespaces<br/>(LEGB, global/nonlocal, Closures, Shadowing & Lifetime)"]
+    P12 --> P13["File Handling & Structured I/O<br/>(Text/Binary Files, pathlib, CSV, JSON & Streaming ETL)"]
 ```
 
 ### Python Module Breakdown
@@ -164,12 +177,16 @@ flowchart TD
 | **11. Python Sets & Hash-Based Algebra** | Unordered, unique, mutable collections, empty set trap `set()` vs `{}`, duplicate purging, `add` vs `update`, `remove` vs `discard` error handling, mathematical set theory (Union `\|`, Intersection `&`, Difference `-`, Symmetric Difference `^`), in-place mutations, subset/superset checks, immutable `frozenset` as dictionary keys, set comprehensions, $O(1)$ hash table lookup mechanics, and data reconciliation discrepancy detection. | `Class Notes - 13-11-26 - Sets.py`, `Rough Work - Sets.py` |
 | **12. Python Dictionaries & Hash Mapping** | Ordered key-value pairs (Python 3.7+), hashable immutable key constraints, bracket access vs safe `.get()`, addition/overwrites, Python 3.9+ merge operators (`\|` and `\|=`), `pop` vs `popitem` vs `del` vs `clear`, dynamic view objects (`keys()`, `values()`, `items()`) and key set algebra, shallow vs deep copying, dictionary comprehensions (filtering, value swapping, pairing with `zip`), `defaultdict` and `Counter`, dense hash table $O(1)$ lookup mechanics, and interview patterns (word frequency, multi-dict summation, group anagrams, nested JSON flattening). | `Class Notes - 16-11-26 - Dictionaries.py`, `Rough Work - Dictionaries.py` |
 | **13. Functions & Modular Engineering** | Function definitions, implicit `None` returns, multi-value returns via tuple packing/unpacking, parameter vs argument taxonomy, default mutable argument trap (`def f(x=[])` bug & fix), positional `*args` and arbitrary keyword `**kwargs` unpacking with nested dictionaries (e.g., Swiggy order processing), positional-only (`/`) & keyword-only (`*`) enforcement, variable scoping & the **LEGB rule** (`global` and `nonlocal`), pass-by-object-reference mechanics, anonymous lambda expressions, higher-order functional tools (`map`, `filter`, `reduce`), recursion limits, execution timing decorators & closures, memory-efficient streaming generators (`yield`), and interview patterns (prime check, nested list flattening, memoized Fibonacci). | `Class Notes - 17-11-26 - Functions.py`, `Rough Work - Functions.py` |
-| **14. OOP Part 1: Classes, Attributes & Methods** | Class blueprints vs concrete instances (cookie-cutter analogy), constructor `__init__`, explicit `self` binding, Class Attributes vs. Instance Attributes and shadowing pitfalls, Instance vs. `@classmethod` (alternative constructors via `cls`) vs. `@staticmethod` (utility helpers), exhaustive magic dunder protocols (`__str__`, `__repr__`, `__len__`, `__getitem__`, `__setitem__`, `__contains__`, `__iter__`, `__eq__`, `__lt__`, `__add__`, `__call__`), property decorators (`@property`, `@setter`, `@deleter`), and an end-to-end production ETL pipeline class. | `Class Notes - 20-11-26 - OOP Part 1 - Classes and Objects.py` |
+| **14. OOP Part 1: Classes, Attributes & Methods** | Class blueprints vs concrete instances (cookie-cutter analogy), constructor `__init__`, explicit `self` binding, Class Attributes vs. Instance Attributes and shadowing pitfalls, Instance vs. `@classmethod` (alternative constructors via `cls`) vs. `@staticmethod` (utility helpers), exhaustive magic dunder protocols (`__str__`, `__repr__`, `__len__`, `__getitem__`, `__setitem__`, `__delitem__`, `__contains__`, `__bool__`, `__iter__`, `__eq__`, `__lt__`, `__add__`, `__call__`), property decorators (`@property`, `@setter`, `@deleter`), and an end-to-end production ETL pipeline class. | `Class Notes - 20-11-26 - OOP Part 1 - Classes and Objects.py` |
 | **15. OOP Part 2: The 4 Pillars of OOP** | Exhaustive reference guide for the 4 pillars: **Encapsulation** (Public, Protected `_`, Private `__`, Getters/Setters, Name Mangling verification `_Class__attr`), **Inheritance** (Detailed breakdown and implementation of all 5 types: Single, Multi-Level, Hierarchical, Multiple, and Hybrid; `super()` mechanics; Method Resolution Order via C3 Linearization algorithm), **Polymorphism** (Method Overriding, Duck Typing across Spark/Pandas/SQL engines, and Operator Overloading via dunder methods), and **Abstraction** (`abc` module, `ABC`, `@abstractmethod` contract enforcement, Template Method design pattern, and direct instantiation guards). | `Class Notes - 20-11-26 - OOP Part 2 - Four Pillars.py`, `Rough Work - OOPS.py` |
 | **16. OOP Part 3: Advanced OOP & Design Patterns** | Composition over Inheritance ("HAS-A" vs "IS-A") in modular pipeline architectures, custom Operator Overloading (`__add__`, `__gt__` for `Money` objects), Custom Context Managers (`__enter__`, `__exit__`) guaranteeing safe DB connection lifecycles without resource leaks, extreme memory optimization with `__slots__` (disabling `__dict__` to save 40-60% RAM in high-throughput data processing), and production design patterns (**Singleton** connection pools via `__new__`, **Factory** multi-database dynamic client instantiation). | `Class Notes - 20-11-26 - OOP Part 3 - Advanced and Patterns.py` |
-| **17. Timed Python Collections Evaluation** | Comprehensive hands-on test evaluating operations across all 4 built-in Python collections (**Lists**, **Tuples**, **Sets**, and **Dictionaries**): item manipulation, immutability constraints, set algebra (union, intersection, difference), and key-value lookups. | `Class Test - 18-11-26 - Wasim Akthar.py` |
-| **18. Python Practice Questionnaire** | Comprehensive 50-question hands-on drill spanning Variables, Data Types, Type Conversions, String/Integer I/O, Operators, and Control Statements with accompanying Microsoft Word output submission report. | `Python Assignment - 30-10-26 - Wasim Akthar.py`, `Python Assignment - 30-10-26 - Wasim Akthar.docx` |
-| **19. Python Scenario-Based Assignment** | 50 scenario-driven questions simulating real-world engineering data: Employee master data, company metrics, salary calculations, customer profiles, e-commerce orders, temperature thresholds, student grading, and list/string processing with structured Word report documentation. | `Python Assignment - 12-11-26 - Wasim Akthar.py`, `Python Assignment - 12-11-26 - Wasim Akthar.docx` |
+| **17. Regular Expressions (Regex) & Text Cleansing** | Raw strings (`r"..."`), core regex operations (`search`, `match`, `fullmatch`, `findall`, `finditer`, `sub`, `split`), metacharacters & character classes (`\d`, `\w`, `\s`, `\b`), greedy vs non-greedy lazy matching (`*?`), positional & named capturing groups (`(?P<name>...)`), zero-width lookaround assertions (lookahead `(?=...)`, `(?!...)` and lookbehind `(?<=...)`, `(?<!...)`), compilation flags (`re.I`, `re.M`, `re.S`, `re.X`), `re.compile()` performance optimizations, and production data pipeline scenarios (Apache/Nginx server access log parsing, GDPR/HIPAA PII data masking, timestamp normalization). | `Class Notes - 30-11-26 - Regular Expressions (Regex).py`, `Rough Work - Regex.py` |
+| **18. Lambda Functions & Functional Pipelines** | Single-expression anonymous functions (`def` vs `lambda`, PEP 8 E731), full argument signatures (`*args`, `**kwargs`, keyword-only `*`, defaults), inline conditional ternaries & chained tiering, IIFE, multi-key sorting & ranking (`sorted`, `min`, `max` with tuple keys), functional pipeline tools (`map`, `filter`, `functools.reduce`) vs comprehensions, closures & the classic loop late-binding trap (`i=i` fix), and production ETL cleaning & dispatch table patterns. | `Class Notes - 01-12-26 - Lambda Functions.py`, `Rough Work - Lambda Functions.py` |
+| **19. Variable Scope & Namespace Resolution** | LEGB lookup order, global and local scopes, namespace lifetime, shadowing, built-in name traps, mutable global collections, nested closures, `global` and `nonlocal` rebinding, comprehension scope, and loop variable leakage. | `Class Notes - 02-12-26 - Scope of Variables.py`, `Rough Work - Scope of Variables.py` |
+| **20. File Handling & Structured I/O** | Text and binary file modes, `open()` and context managers, `read`/`readline`/`readlines`/`writelines`, file pointers (`tell`, `seek`), `pathlib.Path`, CSV dictionaries, JSON serialization, exception handling, streaming ETL records, and safe output patterns. | `Class Notes - 02-12-26 - File Handling.py` |
+| **21. Timed Python Collections Evaluation** | Comprehensive hands-on test evaluating operations across all 4 built-in Python collections (**Lists**, **Tuples**, **Sets**, and **Dictionaries**): item manipulation, immutability constraints, set algebra (union, intersection, difference), and key-value lookups. | `Class Test - 18-11-26 - Wasim Akthar.py` |
+| **22. Python Practice Questionnaire** | Comprehensive 50-question hands-on drill spanning Variables, Data Types, Type Conversions, String/Integer I/O, Operators, and Control Statements with accompanying Microsoft Word output submission report. | `Python Assignment - 30-10-26 - Wasim Akthar.py`, `Python Assignment - 30-10-26 - Wasim Akthar.docx` |
+| **23. Python Scenario-Based Assignment** | 50 scenario-driven questions simulating real-world engineering data: Employee master data, company metrics, salary calculations, customer profiles, e-commerce orders, temperature thresholds, student grading, and list/string processing with structured Word report documentation. | `Python Assignment - 12-11-26 - Wasim Akthar.py`, `Python Assignment - 12-11-26 - Wasim Akthar.docx` |
 
 ---
 
@@ -304,8 +321,15 @@ python "Python Files/Notes/Class Notes - 17-11-26 - Functions.py"
 python "Python Files/Notes/Class Notes - 20-11-26 - OOP Part 1 - Classes and Objects.py"
 python "Python Files/Notes/Class Notes - 20-11-26 - OOP Part 2 - Four Pillars.py"
 python "Python Files/Notes/Class Notes - 20-11-26 - OOP Part 3 - Advanced and Patterns.py"
+python "Python Files/Notes/Class Notes - 30-11-26 - Regular Expressions (Regex).py"
+python "Python Files/Notes/Class Notes - 01-12-26 - Lambda Functions.py"
+python "Python Files/Notes/Class Notes - 02-12-26 - Scope of Variables.py"
+python "Python Files/Notes/Class Notes - 02-12-26 - File Handling.py"
 python "Python Files/Rough Work/Rough Work - Functions.py"
 python "Python Files/Rough Work/Rough Work - OOPS.py"
+python "Python Files/Rough Work/Rough Work - Regex.py"
+python "Python Files/Rough Work/Rough Work - Lambda Functions.py"
+python "Python Files/Rough Work/Rough Work - Scope of Variables.py"
 python "Python Files/Class Tests/Class Test - 18-11-26 - Wasim Akthar.py"
 python "Python Files/Class Assignments/Python Assignment - 30-10-26 - Wasim Akthar.py"
 python "Python Files/Class Assignments/Python Assignment - 12-11-26 - Wasim Akthar.py"
@@ -351,6 +375,10 @@ This repository is continuously maintained as the bootcamp progresses:
   - [x] Python Dictionaries & Hash Mapping (key-value modeling, JSON payloads, view set algebra, defaultdict, Counter, nested flattening)
   - [x] Functions, Generators & Modular Engineering (LEGB scoping, *args/**kwargs, closures, decorators, yield streams)
   - [x] Object-Oriented Programming (OOP) — Classes, 4 Pillars (Encapsulation, 5 Inheritance Types, Polymorphism & Duck Typing, Abstraction), MRO C3 Linearization, Dunders, Descriptors, Context Managers, __slots__ & Design Patterns (Singleton, Factory, Template Method)
+  - [x] Regular Expressions (Regex) — Pattern Matching, Lookarounds, Named Groups, PII Masking & Web Log Parsing
+  - [x] Lambda Functions & Functional Pipelines — Anonymous Functions, Ternaries, Multi-Key Sorting, `map`/`filter`/`reduce`, Closures & Late Binding
+  - [x] Variable Scope & Namespaces — LEGB Lookup, `global`/`nonlocal`, Closures, Shadowing & Lifetime
+  - [x] File Handling & Structured I/O — Text/Binary Modes, `pathlib`, CSV, JSON, Streaming Reads & Safe Writes
   - [ ] Error & Exception Handling (try-except-finally, custom exceptions)
   - [ ] Data Wrangling with Pandas & Polars
 - [ ] **Module 3**: Data Modeling & Dimensional Warehousing (Star/Snowflake Schema, SCDs)
