@@ -27,6 +27,7 @@ This repository serves as a centralized portfolio of daily coursework, class not
 - **Modern Analytical SQL**: In-depth implementations of Window Functions (`ROW_NUMBER`, `RANK`, `DENSE_RANK`, `NTILE`, `LAG`, `LEAD`), `PARTITION BY`, Common Table Expressions (`WITH`), and Database Views.
 - **Python Foundations & Interview Notes**: Detailed class notes covering variables, memory pointer references, mutability vs. immutability, type casting, operator precedence, short-circuit evaluation, and time-complexity trade-offs (e.g., $O(1)$ set lookups vs. $O(n)$ list scans).
 - **Production-Grade Object-Oriented Programming (OOP)**: Exhaustive three-part OOP curriculum covering classes, objects, constructor initialization, class vs. instance attributes, magic dunder methods, property descriptors (`@property`), the 4 pillars (Encapsulation, 5 types of Inheritance, Duck Typing & Overriding Polymorphism, ABC Abstraction contracts), C3 Linearization MRO, Composition architectures, Context Managers (`__enter__`/`__exit__`), memory optimization with `__slots__` (saving 40-60% RAM), and enterprise Design Patterns (Singleton, Factory, Template Method).
+- **Robust Python for Data Pipelines**: Exception hierarchies, targeted `try`/`except` handling, cleanup with `finally`, custom domain exceptions, chained failures, safe file/JSON errors, logging with traceback context, and row-level ETL quarantine patterns.
 
 ---
 
@@ -44,7 +45,14 @@ data-engineering-bootcamp/
 │   │   ├── Python Assignment - 30-10-26 - Wasim Akthar.py # 50-Question Comprehensive Python Drill
 │   │   └── Python Assignment - 12-11-26 - Wasim Akthar.py # 50-Question Scenario-Based Assignment
 │   ├── Class Tests/                 # Timed programming assessments & quizzes
+│   │   ├── Class Test - 03-12-26 - Wasim Akthar.py # Functions, Lambda, Regex & Scope assessment
 │   │   └── Class Test - 18-11-26 - Wasim Akthar.py # Practical assessment on Lists, Tuples, Sets & Dictionaries
+│   ├── Examples/                    # Small project examples organized by feature
+│   │   ├── main.py                  # Entry point that imports and runs the shopping app modules
+│   │   └── shopping_app/            # Example package demonstrating sibling module imports
+│   │       ├── __init__.py
+│   │       ├── payment.py           # Payment behavior
+│   │       └── product.py           # Product behavior
 │   ├── Notes/                       # Daily lecture notes, syntax primers & deep-dives
 │   │   ├── Class Notes - 26-10-26 - Basics.py      # Python basics, syntax, print() & comments
 │   │   ├── Class Notes - 27-10-26 - Variables.py   # Variables, Data Types, I/O & Interview Tips
@@ -63,7 +71,10 @@ data-engineering-bootcamp/
 │   │   ├── Class Notes - 30-11-26 - Regular Expressions (Regex).py # re module, Raw Strings, Groups, Lookarounds, PII Masking, Log Parsing
 │   │   ├── Class Notes - 01-12-26 - Lambda Functions.py # Anonymous Functions, *args/**kwargs, Ternary Logic, map/filter/reduce, Closures & Late Binding
 │   │   ├── Class Notes - 02-12-26 - Scope of Variables.py # LEGB rule, namespaces, global/nonlocal, closures & shadowing
-│   │   └── Class Notes - 02-12-26 - File Handling.py # open modes, context managers, pathlib, CSV, JSON, binary files & safe ETL writes
+│   │   ├── Class Notes - 02-12-26 - File Handling.py # open modes, context managers, pathlib, CSV, JSON, binary files & safe ETL writes
+│   │   ├── Class Notes - 04-12-26 - Modules.py      # Standard-library imports, custom modules, packages, sys.path & __main__
+│   │   ├── Class Notes - 07-12-26 - Exception Handling.py # try/except/else/finally, custom exceptions, chaining & ETL quarantine
+│   │   └── Class Notes - 08-12-26 - NumPy.py        # ndarray memory layout, slicing views vs copies, broadcasting, axis & NaN safety
 │   ├── Rough Work/                  # Interactive hands-on practice & scratch drills
 │   │   ├── Rough Work - Operators.py               # Hands-on practice with operators
 │   │   ├── Rough Work - Conditional Statements.py  # Practice drills for if/elif/else & ternary
@@ -76,7 +87,13 @@ data-engineering-bootcamp/
 │   │   ├── Rough Work - OOPS.py                    # Hands-on OOP drills: Single, Multiple, Multi-Level & Hierarchical Inheritance
 │   │   ├── Rough Work - Regex.py                   # Regex drills: Emails, Phones, Delimiters, Masking & URL Parsing
 │   │   ├── Rough Work - Lambda Functions.py        # Lambda drills: Ternaries, Multi-key Sorting, map/filter/reduce & Log Pipelines
-│   │   └── Rough Work - Scope of Variables.py     # LEGB drills, global/nonlocal updates, closures & comprehension scope
+│   │   ├── Rough Work - Scope of Variables.py      # LEGB drills, global/nonlocal updates, closures & comprehension scope
+│   │   ├── Rough Work - File Handling.py           # File I/O practice and imports the custom Calculator module
+│   │   ├── Rough Work - Modules.py                 # Standard-library and local package import exercises
+│   │   ├── Rough Work - NumPy.py                   # NumPy drills: reshaping, views vs copies, masking, axis & broadcasting
+│   │   └── Modules/                                # Custom importable Python package
+│   │       ├── __init__.py                         # Package marker
+│   │       └── calculator.py                      # Reusable Calculator class
 │   ├── Practice Tests/              # Speed drills & self-assessment challenges
 │   │   └── FAQs/                    # Classic interview coding challenges
 │   │       └── Greatest Of 3.py     # Chained ternary & logical comparison for 3 numbers
@@ -158,6 +175,9 @@ flowchart TD
     P10 --> P11["Lambda Functions & Functional Pipelines<br/>(Anonymous Functions, Ternaries, Multi-Key Sorting, map/filter/reduce, Late Binding)"]
     P11 --> P12["Variable Scope & Namespaces<br/>(LEGB, global/nonlocal, Closures, Shadowing & Lifetime)"]
     P12 --> P13["File Handling & Structured I/O<br/>(Text/Binary Files, pathlib, CSV, JSON & Streaming ETL)"]
+    P13 --> P14["Modules & Modular Programming<br/>(Imports, Namespaces, sys.path, Packages & Main Guard)"]
+    P14 --> P15["Exception Handling & Pipeline Resilience<br/>(try/except/else/finally, Custom Exceptions & Error Quarantine)"]
+    P15 --> P16["Vectorized Computing with NumPy<br/>(ndarray Layout, Views vs Copies, Broadcasting, Axis & NaN Safety)"]
 ```
 
 ### Python Module Breakdown
@@ -184,9 +204,13 @@ flowchart TD
 | **18. Lambda Functions & Functional Pipelines** | Single-expression anonymous functions (`def` vs `lambda`, PEP 8 E731), full argument signatures (`*args`, `**kwargs`, keyword-only `*`, defaults), inline conditional ternaries & chained tiering, IIFE, multi-key sorting & ranking (`sorted`, `min`, `max` with tuple keys), functional pipeline tools (`map`, `filter`, `functools.reduce`) vs comprehensions, closures & the classic loop late-binding trap (`i=i` fix), and production ETL cleaning & dispatch table patterns. | `Class Notes - 01-12-26 - Lambda Functions.py`, `Rough Work - Lambda Functions.py` |
 | **19. Variable Scope & Namespace Resolution** | LEGB lookup order, global and local scopes, namespace lifetime, shadowing, built-in name traps, mutable global collections, nested closures, `global` and `nonlocal` rebinding, comprehension scope, and loop variable leakage. | `Class Notes - 02-12-26 - Scope of Variables.py`, `Rough Work - Scope of Variables.py` |
 | **20. File Handling & Structured I/O** | Text and binary file modes, `open()` and context managers, `read`/`readline`/`readlines`/`writelines`, file pointers (`tell`, `seek`), `pathlib.Path`, CSV dictionaries, JSON serialization, exception handling, streaming ETL records, and safe output patterns. | `Class Notes - 02-12-26 - File Handling.py` |
-| **21. Timed Python Collections Evaluation** | Comprehensive hands-on test evaluating operations across all 4 built-in Python collections (**Lists**, **Tuples**, **Sets**, and **Dictionaries**): item manipulation, immutability constraints, set algebra (union, intersection, difference), and key-value lookups. | `Class Test - 18-11-26 - Wasim Akthar.py` |
-| **22. Python Practice Questionnaire** | Comprehensive 50-question hands-on drill spanning Variables, Data Types, Type Conversions, String/Integer I/O, Operators, and Control Statements with accompanying Microsoft Word output submission report. | `Python Assignment - 30-10-26 - Wasim Akthar.py`, `Python Assignment - 30-10-26 - Wasim Akthar.docx` |
-| **23. Python Scenario-Based Assignment** | 50 scenario-driven questions simulating real-world engineering data: Employee master data, company metrics, salary calculations, customer profiles, e-commerce orders, temperature thresholds, student grading, and list/string processing with structured Word report documentation. | `Python Assignment - 12-11-26 - Wasim Akthar.py`, `Python Assignment - 12-11-26 - Wasim Akthar.docx` |
+| **21. Modules & Modular Programming** | Standard-library and custom module imports (`import`, aliases, selected names), module namespaces and metadata (`__name__`, `__file__`), `sys.path` lookup, `sys.modules` caching, packages, `__main__` guards, and avoiding wildcard imports, circular dependencies, and standard-library name shadowing. | `Class Notes - 04-12-26 - Modules.py`, `Rough Work/Modules/calculator.py`, `Rough Work/Rough Work - Modules.py`, `Examples/main.py`, `Examples/shopping_app/` |
+| **22. Exception Handling & Pipeline Resilience** | Exception hierarchy, targeted exception matching, `try`/`except`/`else`/`finally`, `raise` and exception chaining, custom pipeline exceptions, file/JSON error handling, traceback-safe logging, assertions vs validation, and row-level ETL quarantine. | `Class Notes - 07-12-26 - Exception Handling.py` |
+| **23. Vectorized Computing with NumPy** | Beginner-to-advanced guide: contiguous `ndarray` memory layout vs Python lists, all constructors (`zeros`, `ones`, `full`, `empty`, `arange`, `linspace`, `eye`, `default_rng`), `dtype` precision/memory control (`astype`), indexing & slicing **views vs copies** (`shares_memory`), boolean & fancy indexing, reshaping/dimensions (`-1`, `ravel` vs `flatten`, `expand_dims`, `squeeze`, `concatenate`, `array_split`), broadcasting rules, `np.where`/`np.select`/`np.clip`, `axis=0/1` & `keepdims` aggregations, `NaN`-safe statistics (`nanmean`, `nanmedian`), `argsort` ranking, set reconciliation (`setdiff1d`, `intersect1d`, `isin`), linear algebra (`@`, `linalg.solve`), Z-score outlier detection, feature scaling, and `.npz` persistence. | `Class Notes - 08-12-26 - NumPy.py`, `Rough Work - NumPy.py` |
+| **24. Timed Python Functions & Text Processing Test** | Practical assessment covering `filter()` and lambda expressions, regex extraction, global state updates, sorting with a lambda key, and nested functions with `nonlocal`. | `Class Test - 03-12-26 - Wasim Akthar.py` |
+| **25. Timed Python Collections Evaluation** | Comprehensive hands-on test evaluating operations across all 4 built-in Python collections (**Lists**, **Tuples**, **Sets**, and **Dictionaries**): item manipulation, immutability constraints, set algebra (union, intersection, difference), and key-value lookups. | `Class Test - 18-11-26 - Wasim Akthar.py` |
+| **26. Python Practice Questionnaire** | Comprehensive 50-question hands-on drill spanning Variables, Data Types, Type Conversions, String/Integer I/O, Operators, and Control Statements with accompanying Microsoft Word output submission report. | `Python Assignment - 30-10-26 - Wasim Akthar.py`, `Python Assignment - 30-10-26 - Wasim Akthar.docx` |
+| **27. Python Scenario-Based Assignment** | 50 scenario-driven questions simulating real-world engineering data: Employee master data, company metrics, salary calculations, customer profiles, e-commerce orders, temperature thresholds, student grading, and list/string processing with structured Word report documentation. | `Python Assignment - 12-11-26 - Wasim Akthar.py`, `Python Assignment - 12-11-26 - Wasim Akthar.docx` |
 
 ---
 
@@ -325,11 +349,18 @@ python "Python Files/Notes/Class Notes - 30-11-26 - Regular Expressions (Regex).
 python "Python Files/Notes/Class Notes - 01-12-26 - Lambda Functions.py"
 python "Python Files/Notes/Class Notes - 02-12-26 - Scope of Variables.py"
 python "Python Files/Notes/Class Notes - 02-12-26 - File Handling.py"
+python "Python Files/Notes/Class Notes - 04-12-26 - Modules.py"
+python "Python Files/Notes/Class Notes - 07-12-26 - Exception Handling.py"
+python "Python Files/Notes/Class Notes - 08-12-26 - NumPy.py"
+python "Python Files/Examples/main.py"
 python "Python Files/Rough Work/Rough Work - Functions.py"
 python "Python Files/Rough Work/Rough Work - OOPS.py"
 python "Python Files/Rough Work/Rough Work - Regex.py"
 python "Python Files/Rough Work/Rough Work - Lambda Functions.py"
 python "Python Files/Rough Work/Rough Work - Scope of Variables.py"
+python "Python Files/Rough Work/Rough Work - Modules.py"
+python "Python Files/Rough Work/Rough Work - NumPy.py"
+python "Python Files/Class Tests/Class Test - 03-12-26 - Wasim Akthar.py"
 python "Python Files/Class Tests/Class Test - 18-11-26 - Wasim Akthar.py"
 python "Python Files/Class Assignments/Python Assignment - 30-10-26 - Wasim Akthar.py"
 python "Python Files/Class Assignments/Python Assignment - 12-11-26 - Wasim Akthar.py"
@@ -379,7 +410,9 @@ This repository is continuously maintained as the bootcamp progresses:
   - [x] Lambda Functions & Functional Pipelines — Anonymous Functions, Ternaries, Multi-Key Sorting, `map`/`filter`/`reduce`, Closures & Late Binding
   - [x] Variable Scope & Namespaces — LEGB Lookup, `global`/`nonlocal`, Closures, Shadowing & Lifetime
   - [x] File Handling & Structured I/O — Text/Binary Modes, `pathlib`, CSV, JSON, Streaming Reads & Safe Writes
-  - [ ] Error & Exception Handling (try-except-finally, custom exceptions)
+  - [x] Modules & Modular Programming — Standard/Custom Imports, Namespaces, Packages, Search Path & Main Guard
+  - [x] Exception Handling — Hierarchies, `try`/`except`/`else`/`finally`, Custom Exceptions, Chaining & ETL Quarantine
+  - [x] Vectorized Computing with NumPy — `ndarray` Memory Layout, Views vs. Copies, Broadcasting, Axis Aggregations, `NaN` Safety & Binary Persistence
   - [ ] Data Wrangling with Pandas & Polars
 - [ ] **Module 3**: Data Modeling & Dimensional Warehousing (Star/Snowflake Schema, SCDs)
 - [ ] **Module 4**: ETL / ELT Pipeline Development
