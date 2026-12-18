@@ -20,14 +20,16 @@ This repository serves as a centralized portfolio of daily coursework, class not
 ### 🌟 Key Highlights
 
 - **500+ Practice & Assessment Problems**: Solved query exercises ranging from foundational filtering to advanced analytical queries and interview-level problem sets.
-- **Two 100-Question Capstone Mini-Projects**:
-  - **Mini Project 1**: End-to-end relational schema, constraints, multi-table joins, reporting, and data lifecycle management for a College Student Marks System.
+- **Three Capstone Mini-Projects (400 Questions)**:
+  - **Mini Project 1**: End-to-end relational schema, constraints, multi-table joins, reporting, and data lifecycle management for a College Student Marks System (100 Qs).
   - **Mini Project 2 (Subqueries Edition)**: 100 progressive questions partitioned across 4 distinct difficulty tiers (Beginner, Intermediate, Hard, Interview Level).
+  - **Mini Project 3 (Ride Booking & Fleet Analytics)**: 200 scenario-based questions across a 7-table relational database (`customers`, `drivers`, `vehicles`, `locations`, `trips`, `payments`, `ratings`).
 - **Production-Style SQL Case Studies**: Real-world schema designs and query solutions for **Google Pay (GPay)** (payments, balance auditing, transaction logs), **Swiggy** (food delivery), **BookMyShow** (cinema ticketing), **Rapido** (ride-hailing), **Amazon Sales** (e-commerce revenue), and **Myntra** (product catalogs).
 - **Modern Analytical SQL**: In-depth implementations of Window Functions (`ROW_NUMBER`, `RANK`, `DENSE_RANK`, `NTILE`, `LAG`, `LEAD`), `PARTITION BY`, Common Table Expressions (`WITH`), and Database Views.
 - **Python Foundations & Interview Notes**: Detailed class notes covering variables, memory pointer references, mutability vs. immutability, type casting, operator precedence, short-circuit evaluation, and time-complexity trade-offs (e.g., $O(1)$ set lookups vs. $O(n)$ list scans).
 - **Production-Grade Object-Oriented Programming (OOP)**: Exhaustive three-part OOP curriculum covering classes, objects, constructor initialization, class vs. instance attributes, magic dunder methods, property descriptors (`@property`), the 4 pillars (Encapsulation, 5 types of Inheritance, Duck Typing & Overriding Polymorphism, ABC Abstraction contracts), C3 Linearization MRO, Composition architectures, Context Managers (`__enter__`/`__exit__`), memory optimization with `__slots__` (saving 40-60% RAM), and enterprise Design Patterns (Singleton, Factory, Template Method).
 - **Robust Python for Data Pipelines**: Exception hierarchies, targeted `try`/`except` handling, cleanup with `finally`, custom domain exceptions, chained failures, safe file/JSON errors, logging with traceback context, and row-level ETL quarantine patterns.
+- **Vectorized Analytics with NumPy & Pandas**: Beginner-to-advanced coverage of C-backed `ndarray` memory layouts, broadcasting, `NaN`-safe statistics, Pandas `Series`/`DataFrame` pipelines, `.loc`/`.iloc`, `groupby` + `transform` window analytics, validated `merge` joins, time-series rolling windows, and memory optimization.
 
 ---
 
@@ -74,7 +76,8 @@ data-engineering-bootcamp/
 │   │   ├── Class Notes - 02-12-26 - File Handling.py # open modes, context managers, pathlib, CSV, JSON, binary files & safe ETL writes
 │   │   ├── Class Notes - 04-12-26 - Modules.py      # Standard-library imports, custom modules, packages, sys.path & __main__
 │   │   ├── Class Notes - 07-12-26 - Exception Handling.py # try/except/else/finally, custom exceptions, chaining & ETL quarantine
-│   │   └── Class Notes - 08-12-26 - NumPy.py        # ndarray memory layout, slicing views vs copies, broadcasting, axis & NaN safety
+│   │   ├── Class Notes - 08-12-26 - NumPy.py        # ndarray memory layout, slicing views vs copies, broadcasting, axis & NaN safety
+│   │   └── Class Notes - 15-12-26 - Pandas.py       # Series, DataFrames, .loc/.iloc, cleaning, groupby/transform, merge & time series
 │   ├── Rough Work/                  # Interactive hands-on practice & scratch drills
 │   │   ├── Rough Work - Operators.py               # Hands-on practice with operators
 │   │   ├── Rough Work - Conditional Statements.py  # Practice drills for if/elif/else & ternary
@@ -89,8 +92,9 @@ data-engineering-bootcamp/
 │   │   ├── Rough Work - Lambda Functions.py        # Lambda drills: Ternaries, Multi-key Sorting, map/filter/reduce & Log Pipelines
 │   │   ├── Rough Work - Scope of Variables.py      # LEGB drills, global/nonlocal updates, closures & comprehension scope
 │   │   ├── Rough Work - File Handling.py           # File I/O practice and imports the custom Calculator module
-│   │   ├── Rough Work - Modules.py                 # Standard-library and local package import exercises
-│   │   ├── Rough Work - NumPy.py                   # NumPy drills: reshaping, views vs copies, masking, axis & broadcasting
+│   │   ├── Rough Work - Modules.py                 # Standard-library, local package & NumPy array import exercises
+│   │   ├── Rough Work - NumPy.py                   # NumPy drills: reshaping, flatten, views vs copies, masking, axis & broadcasting
+│   │   ├── Rough Work - Pandas.py                  # Pandas drills: cleaning, .loc/.query, groupby/transform, merge & rolling windows
 │   │   └── Modules/                                # Custom importable Python package
 │   │       ├── __init__.py                         # Package marker
 │   │       └── calculator.py                      # Reusable Calculator class
@@ -104,6 +108,7 @@ data-engineering-bootcamp/
     │   ├── DOCX files/              # Written assignment documentation & output reports
     │   │   ├── SQL Assignment 23-09-26 Wasim Akthar.docx
     │   │   ├── SQL Assignment 20-10-26 - Wasim Akthar.docx
+    │   │   ├── SQL Assignment 29-11-26 - Wasim Akthar.docx
     │   │   └── ... (full submission docs)
     │   ├── SQL Assignment 23-09-26 - Wasim Akthar.sql  # Student Management System (DDL, DML, DQL)
     │   ├── SQL Assignment 24-09-26 - Wasim Akthar.sql  # Employee Details & Arithmetic Calculations
@@ -118,8 +123,7 @@ data-engineering-bootcamp/
     │   ├── SQL Assignment 15-10-26 - Wasim Akthar.sql  # Customers & Orders (Joins & Subqueries)
     │   ├── SQL Assignment 20-10-26 - Wasim Akthar.sql  # Student Details: Subqueries & Window Functions
     │   ├── SQL Assignment 26-10-26 - Wasim Akthar.sql  # GPay Payment App (30 Qs: DDL, Joins, Windows, CTEs)
-    │   ├── SQL Assignment 29-11-26 - Wasim Akthar.sql  # Additional SQL assignment
-    │   └── SQL Assignment 29-11-26 - Wasim Akthar.docx # Assignment output documentation
+    │   └── SQL Assignment 29-11-26 - Wasim Akthar.sql  # Ride Booking & Fleet Analytics Mini-Project (200 Qs across 7 Tables)
     │
     ├── Class Tests/                 # Timed assessments & evaluations under exam conditions
     │   ├── Class Test 15-10-26.sql  # Assessment on Joins, Aggregations & Subqueries
@@ -145,7 +149,8 @@ data-engineering-bootcamp/
     │   ├── Class Notes 14-10-26.sql # Myntra DB: Single & multi-row subqueries
     │   ├── Class Notes 16-10-26 - Window Functions.sql # Amazon Sales: Window Functions & Partitions
     │   ├── Class Notes 21-10-26 - CTE, Views.sql       # Rapido DB: CTEs (`WITH`) vs. Database Views
-    │   └── Class Notes 22-10-26 - DATE TIME.sql        # Temporal & Date/Time operations
+    │   ├── Class Notes 22-10-26 - DATE TIME.sql        # Temporal & Date/Time operations
+    │   └── Class Notes 15-12-26.sql                    # TechMart DB: Customers schema & initial inserts
     │
     ├── Practice Tests/              # Speed drills & self-assessment challenges
     │   ├── Practice Assignment Wasim Akthar - 06-10.26.sql # 30-Question Employee Table Speed Drill
@@ -178,6 +183,7 @@ flowchart TD
     P13 --> P14["Modules & Modular Programming<br/>(Imports, Namespaces, sys.path, Packages & Main Guard)"]
     P14 --> P15["Exception Handling & Pipeline Resilience<br/>(try/except/else/finally, Custom Exceptions & Error Quarantine)"]
     P15 --> P16["Vectorized Computing with NumPy<br/>(ndarray Layout, Views vs Copies, Broadcasting, Axis & NaN Safety)"]
+    P16 --> P17["Data Wrangling with Pandas<br/>(Series, DataFrames, .loc/.iloc, Cleaning, GroupBy, Merge, Time Series & ETL)"]
 ```
 
 ### Python Module Breakdown
@@ -207,10 +213,11 @@ flowchart TD
 | **21. Modules & Modular Programming** | Standard-library and custom module imports (`import`, aliases, selected names), module namespaces and metadata (`__name__`, `__file__`), `sys.path` lookup, `sys.modules` caching, packages, `__main__` guards, and avoiding wildcard imports, circular dependencies, and standard-library name shadowing. | `Class Notes - 04-12-26 - Modules.py`, `Rough Work/Modules/calculator.py`, `Rough Work/Rough Work - Modules.py`, `Examples/main.py`, `Examples/shopping_app/` |
 | **22. Exception Handling & Pipeline Resilience** | Exception hierarchy, targeted exception matching, `try`/`except`/`else`/`finally`, `raise` and exception chaining, custom pipeline exceptions, file/JSON error handling, traceback-safe logging, assertions vs validation, and row-level ETL quarantine. | `Class Notes - 07-12-26 - Exception Handling.py` |
 | **23. Vectorized Computing with NumPy** | Beginner-to-advanced guide: contiguous `ndarray` memory layout vs Python lists, all constructors (`zeros`, `ones`, `full`, `empty`, `arange`, `linspace`, `eye`, `default_rng`), `dtype` precision/memory control (`astype`), indexing & slicing **views vs copies** (`shares_memory`), boolean & fancy indexing, reshaping/dimensions (`-1`, `ravel` vs `flatten`, `expand_dims`, `squeeze`, `concatenate`, `array_split`), broadcasting rules, `np.where`/`np.select`/`np.clip`, `axis=0/1` & `keepdims` aggregations, `NaN`-safe statistics (`nanmean`, `nanmedian`), `argsort` ranking, set reconciliation (`setdiff1d`, `intersect1d`, `isin`), linear algebra (`@`, `linalg.solve`), Z-score outlier detection, feature scaling, and `.npz` persistence. | `Class Notes - 08-12-26 - NumPy.py`, `Rough Work - NumPy.py` |
-| **24. Timed Python Functions & Text Processing Test** | Practical assessment covering `filter()` and lambda expressions, regex extraction, global state updates, sorting with a lambda key, and nested functions with `nonlocal`. | `Class Test - 03-12-26 - Wasim Akthar.py` |
-| **25. Timed Python Collections Evaluation** | Comprehensive hands-on test evaluating operations across all 4 built-in Python collections (**Lists**, **Tuples**, **Sets**, and **Dictionaries**): item manipulation, immutability constraints, set algebra (union, intersection, difference), and key-value lookups. | `Class Test - 18-11-26 - Wasim Akthar.py` |
-| **26. Python Practice Questionnaire** | Comprehensive 50-question hands-on drill spanning Variables, Data Types, Type Conversions, String/Integer I/O, Operators, and Control Statements with accompanying Microsoft Word output submission report. | `Python Assignment - 30-10-26 - Wasim Akthar.py`, `Python Assignment - 30-10-26 - Wasim Akthar.docx` |
-| **27. Python Scenario-Based Assignment** | 50 scenario-driven questions simulating real-world engineering data: Employee master data, company metrics, salary calculations, customer profiles, e-commerce orders, temperature thresholds, student grading, and list/string processing with structured Word report documentation. | `Python Assignment - 12-11-26 - Wasim Akthar.py`, `Python Assignment - 12-11-26 - Wasim Akthar.docx` |
+| **24. Data Wrangling & Analytics with Pandas** | Beginner-to-advanced guide: `Series` & `DataFrame` creation, schema inspection (`info`, `describe`, `value_counts`), CSV/NDJSON I/O, `.loc` vs `.iloc` slicing & `SettingWithCopyWarning` safety, `.query()`, `.isin()`, `.between()`, missing data & duplicate handling (`isna`, `dropna`, `fillna`, `drop_duplicates`), safe `to_numeric`/`to_datetime` coercion, `.str` regex extraction, `groupby` named aggregations & `transform` window analytics, `rank()`, validated `pd.merge` joins (`validate`, `indicator`), `pivot_table`, `melt`, `explode`, `.dt` time-series rolling/shift/diff, `.pipe()` chaining, `category` RAM compression, and an end-to-end E-Commerce ETL pipeline. | `Class Notes - 15-12-26 - Pandas.py`, `Rough Work - Pandas.py` |
+| **25. Timed Python Functions & Text Processing Test** | Practical assessment covering `filter()` and lambda expressions, regex extraction, global state updates, sorting with a lambda key, and nested functions with `nonlocal`. | `Class Test - 03-12-26 - Wasim Akthar.py` |
+| **26. Timed Python Collections Evaluation** | Comprehensive hands-on test evaluating operations across all 4 built-in Python collections (**Lists**, **Tuples**, **Sets**, and **Dictionaries**): item manipulation, immutability constraints, set algebra (union, intersection, difference), and key-value lookups. | `Class Test - 18-11-26 - Wasim Akthar.py` |
+| **27. Python Practice Questionnaire** | Comprehensive 50-question hands-on drill spanning Variables, Data Types, Type Conversions, String/Integer I/O, Operators, and Control Statements with accompanying Microsoft Word output submission report. | `Python Assignment - 30-10-26 - Wasim Akthar.py`, `Python Assignment - 30-10-26 - Wasim Akthar.docx` |
+| **28. Python Scenario-Based Assignment** | 50 scenario-driven questions simulating real-world engineering data: Employee master data, company metrics, salary calculations, customer profiles, e-commerce orders, temperature thresholds, student grading, and list/string processing with structured Word report documentation. | `Python Assignment - 12-11-26 - Wasim Akthar.py`, `Python Assignment - 12-11-26 - Wasim Akthar.docx` |
 
 ---
 
@@ -241,7 +248,7 @@ flowchart TD
 | **7. Subqueries & Correlated Queries** | Single-row scalar subqueries, multi-row subqueries (`IN`, `ANY`, `ALL`), correlated subqueries (`EXISTS`, `NOT EXISTS`). | `Class Notes 13-10-26.sql`, `Class Notes 14-10-26.sql`, `Practice Test 14-10-26.sql` |
 | **8. Window Functions & Ranking** | `ROW_NUMBER()`, `RANK()`, `DENSE_RANK()`, `NTILE()`, `LAG()`, `LEAD()`, `FIRST_VALUE()`, `LAST_VALUE()`, `NTH_VALUE()`, `OVER (PARTITION BY ... ORDER BY ...)`. | `Class Notes 16-10-26 - Window Functions.sql`, `SQL Assignment 20-10-26` |
 | **9. CTEs & Virtual Views** | Common Table Expressions (`WITH cte AS (...)`), modular multi-step querying, `CREATE OR REPLACE VIEW`, view query optimization. | `Class Notes 21-10-26 - CTE, Views.sql`, `Class Test 23-10-26.sql` |
-| **10. Capstone Mini-Projects & Tests** | 200 questions across two end-to-end Mini-Projects, plus comprehensive timed tests covering all advanced topics. | `SQL Assignment 12-10-26`, `Practice Assignment Pt 2.sql`, `Class Test 23-10-26` |
+| **10. Capstone Mini-Projects & Tests** | 400 questions across three end-to-end Mini-Projects (Student Marks Pt 1 & 2, Ride Booking & Fleet Analytics), plus comprehensive timed tests covering all advanced topics. | `SQL Assignment 12-10-26`, `Practice Assignment Pt 2.sql`, `SQL Assignment 29-11-26`, `Class Test 23-10-26` |
 
 ---
 
@@ -309,6 +316,15 @@ flowchart TD
   - Correlated subqueries (`EXISTS` / `NOT EXISTS`) isolating active accounts and transfer volumes.
   - Window ranking (`ROW_NUMBER`, `DENSE_RANK`, `NTILE`) and CTEs (`WITH`) to audit top-volume transfers and balance distributions.
 
+### 🚕 8. Ride Booking & Fleet Analytics (End-to-End SQL Mini-Project)
+- **Files**: `SQL Files/Class Assignments/SQL Assignment 29-11-26 - Wasim Akthar.sql`, `SQL Files/Class Assignments/DOCX files/SQL Assignment 29-11-26 - Wasim Akthar.docx`
+- **Scope**: **200 Scenario-Based Questions** (Part 1: Q1–Q88, Part 2: Q89–Q200) across 1,200 sample trips
+- **Schema (7 Related Tables)**:
+  - `customers`, `drivers`, `vehicles`, `locations` (dual-referenced pickup & drop FKs), `trips`, `payments`, `ratings`
+- **Focus**:
+  - Complex multi-table joins across dual location foreign keys, driver-vehicle pairings, and optional 0-to-1 payment/rating records.
+  - Revenue, cancellation, payment failure/refund analysis, driver rating benchmarks, CTEs, subqueries, and window analytics.
+
 ---
 
 ## 📝 Timed Class Tests & Evaluations
@@ -324,7 +340,7 @@ flowchart TD
 ## 🛠️ Getting Started & Execution
 
 ### Prerequisites
-- **Python**: [Python 3.10+](https://www.python.org/)
+- **Python**: [Python 3.10+](https://www.python.org/) (install data libraries via `pip install numpy pandas`)
 - **Database**: [MySQL Server](https://dev.mysql.com/downloads/mysql/) (v8.0 or newer recommended for CTEs and Window Functions)
 - **Tools / IDEs**: VS Code, [MySQL Workbench](https://www.mysql.com/products/workbench/) or [DBeaver](https://dbeaver.io/).
 
@@ -352,14 +368,17 @@ python "Python Files/Notes/Class Notes - 02-12-26 - File Handling.py"
 python "Python Files/Notes/Class Notes - 04-12-26 - Modules.py"
 python "Python Files/Notes/Class Notes - 07-12-26 - Exception Handling.py"
 python "Python Files/Notes/Class Notes - 08-12-26 - NumPy.py"
+python "Python Files/Notes/Class Notes - 15-12-26 - Pandas.py"
 python "Python Files/Examples/main.py"
 python "Python Files/Rough Work/Rough Work - Functions.py"
 python "Python Files/Rough Work/Rough Work - OOPS.py"
 python "Python Files/Rough Work/Rough Work - Regex.py"
 python "Python Files/Rough Work/Rough Work - Lambda Functions.py"
 python "Python Files/Rough Work/Rough Work - Scope of Variables.py"
+python "Python Files/Rough Work/Rough Work - File Handling.py"
 python "Python Files/Rough Work/Rough Work - Modules.py"
 python "Python Files/Rough Work/Rough Work - NumPy.py"
+python "Python Files/Rough Work/Rough Work - Pandas.py"
 python "Python Files/Class Tests/Class Test - 03-12-26 - Wasim Akthar.py"
 python "Python Files/Class Tests/Class Test - 18-11-26 - Wasim Akthar.py"
 python "Python Files/Class Assignments/Python Assignment - 30-10-26 - Wasim Akthar.py"
@@ -413,7 +432,8 @@ This repository is continuously maintained as the bootcamp progresses:
   - [x] Modules & Modular Programming — Standard/Custom Imports, Namespaces, Packages, Search Path & Main Guard
   - [x] Exception Handling — Hierarchies, `try`/`except`/`else`/`finally`, Custom Exceptions, Chaining & ETL Quarantine
   - [x] Vectorized Computing with NumPy — `ndarray` Memory Layout, Views vs. Copies, Broadcasting, Axis Aggregations, `NaN` Safety & Binary Persistence
-  - [ ] Data Wrangling with Pandas & Polars
+  - [x] Data Wrangling with Pandas — `Series`/`DataFrame`, `.loc`/`.iloc`, Cleaning, `groupby`/`transform`, Validated `merge`, Time Series & ETL
+  - [ ] High-Performance DataFrames with Polars
 - [ ] **Module 3**: Data Modeling & Dimensional Warehousing (Star/Snowflake Schema, SCDs)
 - [ ] **Module 4**: ETL / ELT Pipeline Development
 - [ ] **Module 5**: Distributed Computing with Apache Spark & PySpark

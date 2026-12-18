@@ -1,0 +1,11 @@
+order_id,customer,restaurant,city,food_item,quantity,price,status
+101,Arun,Annapoorna,Chennai,Biryani,2,250,Delivered
+102,Ravi,SS Hyderabad,Bangalore,Pizza,1,300,Delivered
+103,Kumar,A2B,Chennai,Dosa,3,80,Cancelled
+104,Divya,Dominos,Hyderabad,Burger,2,150,Delivered
+105,Meena,Annapoorna,Chennai,Meals,1,180,Delivered
+106,Arun,A2B,Chennai,Idly,2,40,Delivered
+107,Ravi,Dominos,Bangalore,Pizza,2,300,Cancelled
+108,John,Annapoorna,Chennai,Biryani,1,250,Delivered
+109,Priya,A2B,Chennai,Dosa,2,80,Delivered
+110,Karthik,Dominos,Bangalore,Pizza,1,300,Delivered

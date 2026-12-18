@@ -1,0 +1,8 @@
+import pandas as pd
+from pathlib import Path
+
+# Resolve the CSV path relative to this script, not the current working directory.
+csv_path = Path(__file__).parent.joinpath('Data Files', 'employees.csv')
+data = pd.read_csv(csv_path)
+
+print(data)

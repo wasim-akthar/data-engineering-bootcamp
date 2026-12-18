@@ -1,0 +1,6 @@
+import pandas as pd
+
+# Load the data from a CSV file
+data = pd.read_csv('./Data Files/employees.csv')
+
+print(data)

@@ -8,8 +8,10 @@ import numpy as np
 print("--- 1. CREATION & RESHAPING ---")
 arr = np.arange(1, 13)
 mat = arr.reshape(3, 4)
+flatten = mat.flatten()
 print("3x4 Matrix:\n", mat)
 print("Shape:", mat.shape, "| Dtype:", mat.dtype, "| Total bytes:", mat.nbytes)
+print("Flatten:", flatten)
 
 
 # 2. VIEW VS COPY DRILL
