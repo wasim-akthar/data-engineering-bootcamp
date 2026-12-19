@@ -97,7 +97,7 @@ def main():
         print("Q2. Sample customers and products inserted.")
 
         # ====================================================================
-        # Q3-Q4. Place an order and reduce stock in one transaction.
+        # Q3. Place a new order.
         # ====================================================================
 
         # ---- Write your answer below ----
@@ -122,15 +122,25 @@ def main():
             VALUES (%s, %s, %s, %s, %s)
             ON DUPLICATE KEY UPDATE order_id = VALUES(order_id)
         """, (order_id, customer_id, product_id, quantity, price))
-        if cursor.rowcount == 1:
+        order_created = cursor.rowcount == 1
+        if order_created:
+            print("Q3. Order placed:", order_id)
+        else:
+            print("Q3. Order already exists; no duplicate was placed.")
+
+        # ====================================================================
+        # Q4. Reduce product stock after successful order placement.
+        # ====================================================================
+
+        # ---- Write your answer below ----
+        if order_created:
             cursor.execute(
                 "UPDATE Products SET stock = stock - %s WHERE product_id = %s",
                 (quantity, product_id),
             )
-            print("Q3. Order placed:", order_id)
             print("Q4. Product stock reduced by:", quantity)
         else:
-            print("Q3-Q4. Order already exists; stock was not changed.")
+            print("Q4. Stock unchanged because no new order was placed.")
         connection.commit()
 
         # ====================================================================
