@@ -1,0 +1,16 @@
+trip_id,driver_name,pickup_location,drop_location,distance_km,trip_fare,payment_mode,trip_status,fare_per_km,trip_category
+101,Ravi,Chennai,OMR,5,120,UPI,Completed,24.0,Short
+102,Kumar,Tambaram,Guindy,12,250,Cash,Completed,20.83,Medium
+103,Suresh,Velachery,Adyar,8,180,Card,Completed,22.5,Short
+104,Mani,OMR,Velachery,15,350,UPI,Cancelled,23.33,Medium
+105,Ravi,Adyar,T Nagar,6,150,Cash,Completed,25.0,Short
+106,Kumar,Guindy,Chennai,10,220,Card,Completed,22.0,Medium
+107,Suresh,Anna Nagar,Tambaram,18,400,UPI,Completed,22.22,Long
+108,Mani,Porur,Guindy,7,160,Cash,Cancelled,22.86,Short
+109,Ravi,T Nagar,OMR,9,200,UPI,Completed,22.22,Medium
+110,Kumar,Chennai,Adyar,14,320,Card,Completed,22.86,Medium
+111,Suresh,Velachery,Chennai,11,280,UPI,Completed,25.45,Medium
+112,Mani,Tambaram,Porur,4,100,Cash,Cancelled,25.0,Short
+113,Ravi,OMR,Guindy,16,380,Card,Completed,23.75,Long
+114,Kumar,Adyar,T Nagar,13,300,UPI,Completed,23.08,Medium
+115,Suresh,Guindy,OMR,20,450,Cash,Completed,22.5,Long

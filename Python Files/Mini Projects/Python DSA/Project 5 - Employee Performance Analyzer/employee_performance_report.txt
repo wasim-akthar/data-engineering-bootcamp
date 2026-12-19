@@ -1,0 +1,5 @@
+Arun: 85
+Priya: 92
+Kumar: 70
+Meena: 95
+Ravi: 80

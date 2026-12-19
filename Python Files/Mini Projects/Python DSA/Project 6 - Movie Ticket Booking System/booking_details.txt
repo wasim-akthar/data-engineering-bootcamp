@@ -1,0 +1,3 @@
+Booking ID: B101
+Seat: Row 1, Seat 2
+Status: Successful
