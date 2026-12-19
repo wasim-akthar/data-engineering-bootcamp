@@ -30,6 +30,8 @@ This repository serves as a centralized portfolio of daily coursework, class not
 - **Production-Grade Object-Oriented Programming (OOP)**: Exhaustive three-part OOP curriculum covering classes, objects, constructor initialization, class vs. instance attributes, magic dunder methods, property descriptors (`@property`), the 4 pillars (Encapsulation, 5 types of Inheritance, Duck Typing & Overriding Polymorphism, ABC Abstraction contracts), C3 Linearization MRO, Composition architectures, Context Managers (`__enter__`/`__exit__`), memory optimization with `__slots__` (saving 40-60% RAM), and enterprise Design Patterns (Singleton, Factory, Template Method).
 - **Robust Python for Data Pipelines**: Exception hierarchies, targeted `try`/`except` handling, cleanup with `finally`, custom domain exceptions, chained failures, safe file/JSON errors, logging with traceback context, and row-level ETL quarantine patterns.
 - **Vectorized Analytics with NumPy & Pandas**: Beginner-to-advanced coverage of C-backed `ndarray` memory layouts, broadcasting, `NaN`-safe statistics, Pandas `Series`/`DataFrame` pipelines, `.loc`/`.iloc`, `groupby` + `transform` window analytics, validated `merge` joins, time-series rolling windows, and memory optimization.
+- **12 Hands-On Mini Projects & Uber Pandas Project**: 7 standalone Python DSA projects, 5 MySQL-backed Python + SQL projects (using a `.env`-driven connection helper), and a 58-question **Uber Trip Data Analysis** Pandas project.
+- **ETL & Databricks SQL Notebooks**: Introductory ETL practice with **Swiggy Orders** (`ETL Process/`), plus MySQL Connector scripts and SQL aggregation/join notebooks (`Python Files/Rough Work/Python_SQL/`).
 
 ---
 
@@ -37,15 +39,29 @@ This repository serves as a centralized portfolio of daily coursework, class not
 
 ```plaintext
 data-engineering-bootcamp/
-├── .gitignore                       # Repository ignore rules (temporary files, caches)
+├── .gitignore                       # Repository ignore rules (temporary files, caches, .env)
 ├── README.md
+├── ETL Process/                     # Introductory ETL workflows & sample datasets
+│   ├── ETL Learning - 18-12-26      # ETL concept notes
+│   ├── Data Files/                  # Sample CSV sources
+│   │   ├── employees.csv
+│   │   └── swiggy_orders.csv
+│   ├── Notebooks/
+│   │   └── ETL Process Learning - 17-12-26.ipynb
+│   └── Project - Swiggy/
+│       └── Notebooks/
+│           └── Swiggy Orders.ipynb  # End-to-end Swiggy ETL notebook example
 ├── Python Files/                    # Core Python programming & pipeline scripts
 │   ├── Class Assignments/           # Daily graded assignments & coding questionnaires
 │   │   ├── DOCX Files/              # Written assignment documentation & output reports
 │   │   │   ├── Python Assignment - 30-10-26 - Wasim Akthar.docx
-│   │   │   └── Python Assignment - 12-11-26 - Wasim Akthar.docx
+│   │   │   ├── Python Assignment - 12-11-26 - Wasim Akthar.docx
+│   │   │   ├── Python Assignment - 04-12-26 - Wasim Akthar.docx
+│   │   │   └── Python Assignment - 05-12-26 - Wasim Akthar.docx
 │   │   ├── Python Assignment - 30-10-26 - Wasim Akthar.py # 50-Question Comprehensive Python Drill
-│   │   └── Python Assignment - 12-11-26 - Wasim Akthar.py # 50-Question Scenario-Based Assignment
+│   │   ├── Python Assignment - 12-11-26 - Wasim Akthar.py # 50-Question Scenario-Based Assignment
+│   │   ├── Python Assignment - 04-12-26 - Wasim Akthar.py # 50-Question Collections Drill (Str, List, Set, Tuple, Dict)
+│   │   └── Python Assignment - 05-12-26 - Wasim Akthar.py # 70-Question OOP Practice Assignment
 │   ├── Class Tests/                 # Timed programming assessments & quizzes
 │   │   ├── Class Test - 03-12-26 - Wasim Akthar.py # Functions, Lambda, Regex & Scope assessment
 │   │   └── Class Test - 18-11-26 - Wasim Akthar.py # Practical assessment on Lists, Tuples, Sets & Dictionaries
@@ -55,6 +71,17 @@ data-engineering-bootcamp/
 │   │       ├── __init__.py
 │   │       ├── payment.py           # Payment behavior
 │   │       └── product.py           # Product behavior
+│   ├── Mini Projects/               # 12 DSA & Python+MySQL mini projects (see Mini Projects/README.md)
+│   │   ├── README.md                # Setup, .env config & project index
+│   │   ├── mysql_connection.py      # Shared MySQL connection helper using python-dotenv
+│   │   ├── requirements.txt         # mysql-connector-python & python-dotenv
+│   │   ├── Python DSA/              # 7 standalone Python DSA & file-handling projects
+│   │   └── Python + SQL/            # 5 Python + MySQL projects (Projects 8–12)
+│   ├── Projects/                    # Larger standalone analytics projects
+│   │   └── Uber Trip Data Analysis/
+│   │       ├── README.md            # Project schema, section breakdown & run guide
+│   │       ├── uber_project.py      # 58-Question Pandas analysis & cleaning script
+│   │       └── uber_cleaned.csv     # Exported cleaned dataset (15 rows x 10 cols)
 │   ├── Notes/                       # Daily lecture notes, syntax primers & deep-dives
 │   │   ├── Class Notes - 26-10-26 - Basics.py      # Python basics, syntax, print() & comments
 │   │   ├── Class Notes - 27-10-26 - Variables.py   # Variables, Data Types, I/O & Interview Tips
@@ -95,9 +122,12 @@ data-engineering-bootcamp/
 │   │   ├── Rough Work - Modules.py                 # Standard-library, local package & NumPy array import exercises
 │   │   ├── Rough Work - NumPy.py                   # NumPy drills: reshaping, flatten, views vs copies, masking, axis & broadcasting
 │   │   ├── Rough Work - Pandas.py                  # Pandas drills: cleaning, .loc/.query, groupby/transform, merge & rolling windows
-│   │   └── Modules/                                # Custom importable Python package
-│   │       ├── __init__.py                         # Package marker
-│   │       └── calculator.py                      # Reusable Calculator class
+│   │   ├── Modules/                                # Custom importable Python package
+│   │   │   ├── __init__.py                         # Package marker
+│   │   │   └── calculator.py                       # Reusable Calculator class
+│   │   └── Python_SQL/                             # MySQL Connector & Databricks SQL notebooks
+│   │       ├── MySQL Connector.py                  # Basic Python-to-MySQL CRUD script
+│   │       └── Notebooks/                          # SQL basics, aggregations & joins notebooks
 │   ├── Practice Tests/              # Speed drills & self-assessment challenges
 │   │   └── FAQs/                    # Classic interview coding challenges
 │   │       └── Greatest Of 3.py     # Chained ternary & logical comparison for 3 numbers
@@ -184,6 +214,7 @@ flowchart TD
     P14 --> P15["Exception Handling & Pipeline Resilience<br/>(try/except/else/finally, Custom Exceptions & Error Quarantine)"]
     P15 --> P16["Vectorized Computing with NumPy<br/>(ndarray Layout, Views vs Copies, Broadcasting, Axis & NaN Safety)"]
     P16 --> P17["Data Wrangling with Pandas<br/>(Series, DataFrames, .loc/.iloc, Cleaning, GroupBy, Merge, Time Series & ETL)"]
+    P17 --> P18["Projects, Python + SQL & ETL<br/>(Uber Pandas Project, 12 Mini Projects, MySQL Connector, Swiggy ETL)"]
 ```
 
 ### Python Module Breakdown
@@ -214,10 +245,15 @@ flowchart TD
 | **22. Exception Handling & Pipeline Resilience** | Exception hierarchy, targeted exception matching, `try`/`except`/`else`/`finally`, `raise` and exception chaining, custom pipeline exceptions, file/JSON error handling, traceback-safe logging, assertions vs validation, and row-level ETL quarantine. | `Class Notes - 07-12-26 - Exception Handling.py` |
 | **23. Vectorized Computing with NumPy** | Beginner-to-advanced guide: contiguous `ndarray` memory layout vs Python lists, all constructors (`zeros`, `ones`, `full`, `empty`, `arange`, `linspace`, `eye`, `default_rng`), `dtype` precision/memory control (`astype`), indexing & slicing **views vs copies** (`shares_memory`), boolean & fancy indexing, reshaping/dimensions (`-1`, `ravel` vs `flatten`, `expand_dims`, `squeeze`, `concatenate`, `array_split`), broadcasting rules, `np.where`/`np.select`/`np.clip`, `axis=0/1` & `keepdims` aggregations, `NaN`-safe statistics (`nanmean`, `nanmedian`), `argsort` ranking, set reconciliation (`setdiff1d`, `intersect1d`, `isin`), linear algebra (`@`, `linalg.solve`), Z-score outlier detection, feature scaling, and `.npz` persistence. | `Class Notes - 08-12-26 - NumPy.py`, `Rough Work - NumPy.py` |
 | **24. Data Wrangling & Analytics with Pandas** | Beginner-to-advanced guide: `Series` & `DataFrame` creation, schema inspection (`info`, `describe`, `value_counts`), CSV/NDJSON I/O, `.loc` vs `.iloc` slicing & `SettingWithCopyWarning` safety, `.query()`, `.isin()`, `.between()`, missing data & duplicate handling (`isna`, `dropna`, `fillna`, `drop_duplicates`), safe `to_numeric`/`to_datetime` coercion, `.str` regex extraction, `groupby` named aggregations & `transform` window analytics, `rank()`, validated `pd.merge` joins (`validate`, `indicator`), `pivot_table`, `melt`, `explode`, `.dt` time-series rolling/shift/diff, `.pipe()` chaining, `category` RAM compression, and an end-to-end E-Commerce ETL pipeline. | `Class Notes - 15-12-26 - Pandas.py`, `Rough Work - Pandas.py` |
-| **25. Timed Python Functions & Text Processing Test** | Practical assessment covering `filter()` and lambda expressions, regex extraction, global state updates, sorting with a lambda key, and nested functions with `nonlocal`. | `Class Test - 03-12-26 - Wasim Akthar.py` |
-| **26. Timed Python Collections Evaluation** | Comprehensive hands-on test evaluating operations across all 4 built-in Python collections (**Lists**, **Tuples**, **Sets**, and **Dictionaries**): item manipulation, immutability constraints, set algebra (union, intersection, difference), and key-value lookups. | `Class Test - 18-11-26 - Wasim Akthar.py` |
-| **27. Python Practice Questionnaire** | Comprehensive 50-question hands-on drill spanning Variables, Data Types, Type Conversions, String/Integer I/O, Operators, and Control Statements with accompanying Microsoft Word output submission report. | `Python Assignment - 30-10-26 - Wasim Akthar.py`, `Python Assignment - 30-10-26 - Wasim Akthar.docx` |
-| **28. Python Scenario-Based Assignment** | 50 scenario-driven questions simulating real-world engineering data: Employee master data, company metrics, salary calculations, customer profiles, e-commerce orders, temperature thresholds, student grading, and list/string processing with structured Word report documentation. | `Python Assignment - 12-11-26 - Wasim Akthar.py`, `Python Assignment - 12-11-26 - Wasim Akthar.docx` |
+| **25. Uber Trip Data Analysis (Pandas Project)** | 58-question project across 6 sections (Basic Understanding, Selection, Filtering, Analysis, Sorting & Grouping, Data Modification) on 15 Uber rides, exporting `uber_cleaned.csv` with `fare_per_km` and `trip_category`. | `Projects/Uber Trip Data Analysis/uber_project.py`, `uber_cleaned.csv`, `README.md` |
+| **26. Python + SQL Integration & Notebooks** | MySQL Connector CRUD script (`techmart` DB) and Databricks-style SQL notebooks covering basics, aggregations, and joins. | `Rough Work/Python_SQL/MySQL Connector.py`, `Rough Work/Python_SQL/Notebooks/*.py` |
+| **27. Python Mini Projects (7 DSA + 5 SQL)** | 7 standalone DSA/file-handling projects (queues, stacks, bubble sort, binary search, two-sum, 2D lists) and 5 MySQL-backed projects using parameterized queries, transactions, `.env` config, and CSV/TXT reporting. | `Mini Projects/README.md`, `Mini Projects/Python DSA/`, `Mini Projects/Python + SQL/` |
+| **28. Python Collections Assignment (50 Qs)** | 50 questions (10 each: String, List, Set, Tuple, Dictionary) spanning Simple to Intermediate with verified `# ---- Output ----` blocks and Word submission report. | `Python Assignment - 04-12-26 - Wasim Akthar.py`, `Python Assignment - 04-12-26 - Wasim Akthar.docx` |
+| **29. Python OOP Assignment (70 Qs)** | 70 OOP questions covering Classes, Objects, Constructors, Inheritance, Polymorphism, Encapsulation, Abstraction, Method Overriding, and Operator Overloading with Word report. | `Python Assignment - 05-12-26 - Wasim Akthar.py`, `Python Assignment - 05-12-26 - Wasim Akthar.docx` |
+| **30. Timed Python Functions & Text Processing Test** | Practical assessment covering `filter()` and lambda expressions, regex extraction, global state updates, sorting with a lambda key, and nested functions with `nonlocal`. | `Class Test - 03-12-26 - Wasim Akthar.py` |
+| **31. Timed Python Collections Evaluation** | Comprehensive hands-on test evaluating operations across all 4 built-in Python collections (**Lists**, **Tuples**, **Sets**, and **Dictionaries**): item manipulation, immutability constraints, set algebra (union, intersection, difference), and key-value lookups. | `Class Test - 18-11-26 - Wasim Akthar.py` |
+| **32. Python Practice Questionnaire** | Comprehensive 50-question hands-on drill spanning Variables, Data Types, Type Conversions, String/Integer I/O, Operators, and Control Statements with accompanying Microsoft Word output submission report. | `Python Assignment - 30-10-26 - Wasim Akthar.py`, `Python Assignment - 30-10-26 - Wasim Akthar.docx` |
+| **33. Python Scenario-Based Assignment** | 50 scenario-driven questions simulating real-world engineering data: Employee master data, company metrics, salary calculations, customer profiles, e-commerce orders, temperature thresholds, student grading, and list/string processing with structured Word report documentation. | `Python Assignment - 12-11-26 - Wasim Akthar.py`, `Python Assignment - 12-11-26 - Wasim Akthar.docx` |
 
 ---
 
@@ -340,7 +376,7 @@ flowchart TD
 ## 🛠️ Getting Started & Execution
 
 ### Prerequisites
-- **Python**: [Python 3.10+](https://www.python.org/) (install data libraries via `pip install numpy pandas`)
+- **Python**: [Python 3.10+](https://www.python.org/) (install data/DB libraries via `pip install numpy pandas mysql-connector-python python-dotenv`)
 - **Database**: [MySQL Server](https://dev.mysql.com/downloads/mysql/) (v8.0 or newer recommended for CTEs and Window Functions)
 - **Tools / IDEs**: VS Code, [MySQL Workbench](https://www.mysql.com/products/workbench/) or [DBeaver](https://dbeaver.io/).
 
@@ -383,8 +419,15 @@ python "Python Files/Class Tests/Class Test - 03-12-26 - Wasim Akthar.py"
 python "Python Files/Class Tests/Class Test - 18-11-26 - Wasim Akthar.py"
 python "Python Files/Class Assignments/Python Assignment - 30-10-26 - Wasim Akthar.py"
 python "Python Files/Class Assignments/Python Assignment - 12-11-26 - Wasim Akthar.py"
+python "Python Files/Class Assignments/Python Assignment - 04-12-26 - Wasim Akthar.py"
+python "Python Files/Class Assignments/Python Assignment - 05-12-26 - Wasim Akthar.py"
+python "Python Files/Projects/Uber Trip Data Analysis/uber_project.py"
+python "Python Files/Rough Work/Python_SQL/MySQL Connector.py"
 python "Python Files/Practice Tests/FAQs/Greatest Of 3.py"
 ```
+
+> For running the 12 **DSA** and **Python + MySQL** mini projects (including `.env` configuration), see [`Python Files/Mini Projects/README.md`](./Python%20Files/Mini%20Projects/README.md).
+> For the **Uber Trip Data Analysis** project details and schema, see [`Python Files/Projects/Uber Trip Data Analysis/README.md`](./Python%20Files/Projects/Uber%20Trip%20Data%20Analysis/README.md).
 
 ### Running SQL Scripts
 
@@ -433,9 +476,12 @@ This repository is continuously maintained as the bootcamp progresses:
   - [x] Exception Handling — Hierarchies, `try`/`except`/`else`/`finally`, Custom Exceptions, Chaining & ETL Quarantine
   - [x] Vectorized Computing with NumPy — `ndarray` Memory Layout, Views vs. Copies, Broadcasting, Axis Aggregations, `NaN` Safety & Binary Persistence
   - [x] Data Wrangling with Pandas — `Series`/`DataFrame`, `.loc`/`.iloc`, Cleaning, `groupby`/`transform`, Validated `merge`, Time Series & ETL
+  - [x] Python Collections (50 Qs) & OOP (70 Qs) Assignments
+  - [x] Uber Trip Data Analysis (58-Question Pandas Project)
+  - [x] Python Mini Projects — 7 DSA + 5 Python + MySQL Projects
   - [ ] High-Performance DataFrames with Polars
 - [ ] **Module 3**: Data Modeling & Dimensional Warehousing (Star/Snowflake Schema, SCDs)
-- [ ] **Module 4**: ETL / ELT Pipeline Development
+- [ ] **Module 4**: ETL / ELT Pipeline Development (In Progress — Swiggy Orders notebook & CSV sources in `ETL Process/`)
 - [ ] **Module 5**: Distributed Computing with Apache Spark & PySpark
 - [ ] **Module 6**: Cloud Data Warehousing (Snowflake / Google BigQuery)
 - [ ] **Module 7**: Workflow Orchestration (Apache Airflow / Dagster)
